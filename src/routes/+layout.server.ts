@@ -1,7 +1,8 @@
 import type { LayoutServerLoad } from './$types'
+import { storage } from '$lib/storage'
 
-export const load: LayoutServerLoad = async ({ locals }) => {
-  const cart = await locals.storage.get('cart:123')
+export const load: LayoutServerLoad = async () => {
+  const cart = await storage.get('cart:123')
 
   return { cart }
 }
